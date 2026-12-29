@@ -1,0 +1,24 @@
+[theme]
+primaryColor = "#6B1530"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F2F2F6"
+textColor = "#1E1B26"
+borderColor = "#C9C8D2"
+baseRadius = "2px"
+font = "Atkinson, sans-serif"
+baseFontSize = 18
+
+[[theme.fontFaces]]
+family = "Atkinson"
+url = "app/static/Atkinson.woff2"
+weight = "200 800"
+
+[server]
+maxUploadSize = 50
+enableStaticServing = true
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
