@@ -138,3 +138,20 @@ class Search:
                 for key in top
             ]
         return [Page(r["name"], r["page"], r["text"]) for r in found if r]
+
+    def add_next_pages(self, pages: list[Page]) -> list[Page]:
+        """Put the following page after each result, because lists often continue overleaf."""
+        have = {(p.document, p.page) for p in pages}
+        result = []
+        with db.connect() as con:
+            for p in pages:
+                result.append(p)
+                if (p.document, p.page + 1) in have:
+                    continue
+                row = con.execute(
+                    "SELECT p.text FROM pages p JOIN documents d ON d.id = p.document_id"
+                    " WHERE d.name = ? AND p.page = ?", (p.document, p.page + 1)).fetchone()
+                if row and row["text"]:
+                    have.add((p.document, p.page + 1))
+                    result.append(Page(p.document, p.page + 1, row["text"]))
+        return result

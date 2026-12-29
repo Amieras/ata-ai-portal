@@ -237,3 +237,9 @@ def test_question_about_one_document_uses_only_that_document(admin, public, sear
     result = qa.ask(public, "What are the BBB principles?", llm, search)
     assert [s.document for s in result.sources] == ["BBB Lain"]
     assert "AAA Panduan" not in llm.prompts[1][1]
+
+
+def test_next_page_is_included(admin, search):
+    documents.add_pdf(admin, BM, "Panduan")
+    found = [Page("Panduan", 1, "x"), Page("Panduan", 3, "z")]
+    assert [p.page for p in search.add_next_pages(found)] == [1, 2, 3]

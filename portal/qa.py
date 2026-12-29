@@ -16,7 +16,7 @@ from .llm import LLMError
 from .text import t
 
 log = logging.getLogger(__name__)
-SECOND_TRY_PAGES = 5
+SECOND_TRY_PAGES = 10
 
 
 class Understanding(BaseModel):
@@ -154,6 +154,7 @@ def _answer(question: str, llm, search) -> Result:
         wanted = names[understood.named_document - 1]
         everything = search.find_pages(queries, limit=500)
         pages = [p for p in everything if p.document == wanted][:config.PAGES_FOR_ANSWER]
+    pages = search.add_next_pages(pages)
     if not pages:
         return Result("not_found", language, t("not_found", language))
 

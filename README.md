@@ -61,7 +61,7 @@ flowchart TD
 
     Q --> Q1[LLM: classify, detect language,<br/>write BM + English search queries]
     Q1 --> Q2[Hybrid search:<br/>keywords + multilingual embeddings]
-    Q2 --> Q3[LLM: answer from 12 pages,<br/>with exact quotes]
+    Q2 --> Q3[LLM: answer from the 12 best pages<br/>and the page after each,<br/>with exact quotes]
     Q3 --> Q4{Code: is each quote<br/>really on that page?<br/>One retry}
     Q4 -- yes --> A[Answer + document + page]
     Q4 -- no --> N[Not in the documents]
